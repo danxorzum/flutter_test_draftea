@@ -1,0 +1,18 @@
+# Configuration for build_runner
+targets:
+  $default:
+    builders:
+      json_serializable:
+        options:
+          # Generate checked=true for better runtime validation
+          checked: true
+          # Make generated code more resilient to null values
+          any_map: true
+          # Create constructor with named parameters
+          constructor: ""
+          # Don't fail on missing keys
+          disallow_unrecognized_keys: false
+          # Use explicit to JSON for better performance
+          explicit_to_json: true
+          # Create field rename for snake_case to camelCase
+          field_rename: snake
