@@ -23,8 +23,10 @@ class PokemonDetailedCompactView extends StatelessWidget {
         pokemonId: pokemonId,
         imageUrl: initialImageUrl,
       ),
-      PokemonDetailSuccessState(:final pokemon) => DetailedPokemonWidget(
-        pokemon: pokemon,
+      PokemonDetailSuccessState(:final pokemon) => SingleChildScrollView(
+        child: DetailedPokemonWidget(
+          pokemon: pokemon,
+        ),
       ),
       PokemonDetailErrorState(:final error) => _Error(
         error: error,

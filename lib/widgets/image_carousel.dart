@@ -140,8 +140,8 @@ class _NavigationButton extends StatelessWidget {
   Widget build(BuildContext context) {
     final colorScheme = context.colorScheme;
     final iconColor = _isEnabled
-        ? colorScheme.onSurface
-        : colorScheme.onSurface.withValues(alpha: 0.3);
+        ? colorScheme.secondaryContainer
+        : colorScheme.secondaryContainer.withValues(alpha: 0.3);
 
     return IconButton(
       onPressed: onPressed,

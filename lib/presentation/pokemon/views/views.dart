@@ -1,3 +1,2 @@
 export 'compact/compact.dart';
-
-export 'pokemons_list_view.dart';
+export 'expanded/expanded.dart';

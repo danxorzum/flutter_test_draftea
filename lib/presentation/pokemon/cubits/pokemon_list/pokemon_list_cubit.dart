@@ -18,15 +18,6 @@ class PokemonListCubit extends Cubit<PokemonListState> {
 
   Future<void> fetchPokemons() async {
     emit(state.copyWith(isLoading: true, clearError: true));
-
-    // TODO: Remove this - Testing SnackBar
-    unawaited(
-      Future.delayed(const Duration(seconds: 4)).then((_) {
-        emit(state.copyWith(error: PokemonListError.cannotFetchPokemons));
-      }),
-    );
-    // END Testing
-
     final result = await _getPokemons.call(paginator: _paginator);
 
     result.fold(

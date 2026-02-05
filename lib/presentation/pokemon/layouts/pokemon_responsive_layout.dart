@@ -29,16 +29,18 @@ class PokemonResponsiveLayout extends StatelessWidget {
       builder: (context, constraints) {
         final sizeClass = WindowSize.fromWidth(constraints.maxWidth);
 
-        return switch (sizeClass) {
-          WindowSize.expanded => _DesktopLayout(
-            title: title,
-            child: expandedChild,
-          ),
-          _ => _MobileLayout(
-            title: title,
-            child: compactChild,
-          ),
-        };
+        return SizedBox.expand(
+          child: switch (sizeClass) {
+            WindowSize.compact => _MobileLayout(
+              title: title,
+              child: compactChild,
+            ),
+            _ => _DesktopLayout(
+              title: title,
+              child: expandedChild,
+            ),
+          },
+        );
       },
     );
   }
@@ -86,7 +88,7 @@ class _DesktopLayout extends StatelessWidget {
             constraints: const BoxConstraints(maxWidth: 1200),
             child: Padding(
               padding: const EdgeInsets.only(top: 20),
-              child: child,
+              child: SizedBox.expand(child: child),
             ),
           ),
         ),

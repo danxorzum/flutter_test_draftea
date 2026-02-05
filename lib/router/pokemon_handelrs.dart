@@ -10,10 +10,8 @@ Page<dynamic> pokemonListPageBuilder(
     title: context.words.pokemonTestApp,
 
     compactChild: const PokemonsCompactView(),
-    expandedChild: Container(
-      color: Colors.red,
-      height: double.infinity,
-      width: double.infinity,
+    expandedChild: const PokemonsExpandedView(
+      key: ValueKey('pokemon_list'),
     ),
     // PokemonsListView(
     //   key: ValueKey('pokemon_list'),
@@ -55,10 +53,10 @@ Page<dynamic> pokemonDetailPageBuilder(
         pokemonId: id,
         initialImageUrl: extra ?? '',
       ),
-      expandedChild: Container(
-        color: Colors.red,
-        height: double.infinity,
-        width: double.infinity,
+      expandedChild: PokemonDetailedExpandedView(
+        pokemonId: id,
+        initialImageUrl: extra ?? '',
+        key: const ValueKey('pokemon_detailed'),
       ),
     ),
   );
