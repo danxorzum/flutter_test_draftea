@@ -65,7 +65,7 @@ void main() {
         input: paginator,
         expectedResult: (
           pokemons: [pokemon1, pokemon2],
-          paginator: paginator,
+          paginator: paginator.next,
         ),
         expectedFailure: null,
       ),
@@ -89,7 +89,7 @@ void main() {
         input: null,
         expectedResult: (
           pokemons: [pokemon1],
-          paginator: paginator,
+          paginator: paginator.next,
         ),
         expectedFailure: null,
       ),

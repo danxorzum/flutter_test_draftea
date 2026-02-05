@@ -22,14 +22,17 @@ final class CachePokemonsProxyRepository implements PokemonsRepository {
   AsyncResult<PokemonDetailed, GetPokemonRepositoryError> getPokemonById({
     required String id,
   }) async {
+    final result = await _repository.getPokemonById(id: id);
+    if (result case Success(value: final pokemon)) {
+      unawaited(_cacheDataSource.setPokemon(pokemon));
+      return result;
+    }
+
     final cacheResult = await _cacheDataSource.getPokemonById(id);
     if (cacheResult != null) {
       return Success(cacheResult);
     }
-    final result = await _repository.getPokemonById(id: id);
-    if (result case Success(value: final pokemon)) {
-      unawaited(_cacheDataSource.setPokemon(pokemon));
-    }
+
     return result;
   }
 
@@ -39,12 +42,6 @@ final class CachePokemonsProxyRepository implements PokemonsRepository {
     GetPokemonsRepositoryError
   >
   getPokemons({Paginator? paginator}) async {
-    final cacheResult = await _cacheDataSource.getPokemons(
-      paginator?.page ?? 0,
-    );
-    if (cacheResult != null) {
-      return Success(cacheResult);
-    }
     final result = await _repository.getPokemons(paginator: paginator);
     if (result case Success(value: final data)) {
       unawaited(
@@ -53,7 +50,16 @@ final class CachePokemonsProxyRepository implements PokemonsRepository {
           paginator: data.paginator,
         ),
       );
+      return result;
     }
+
+    final cacheResult = await _cacheDataSource.getPokemons(
+      paginator?.page ?? 0,
+    );
+    if (cacheResult != null) {
+      return Success(cacheResult);
+    }
+
     return result;
   }
 }

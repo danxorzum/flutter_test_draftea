@@ -9,7 +9,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 /// {@template shared_preference_pokemon_data_source}
 /// Cache data source for Pokemon using SharedPreferences.
 /// {@endtemplate}
-final class SharedPreferencePokemonDataSource {
+class SharedPreferencePokemonDataSource {
   /// {@macro shared_preference_pokemon_data_source}
   SharedPreferencePokemonDataSource({
     required SharedPreferencesWithCache sharedPreferences,
