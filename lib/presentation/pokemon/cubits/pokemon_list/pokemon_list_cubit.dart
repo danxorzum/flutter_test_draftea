@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:bloc/bloc.dart';
 import 'package:domain/domain.dart';
 import 'package:flutter/foundation.dart';
@@ -16,6 +18,14 @@ class PokemonListCubit extends Cubit<PokemonListState> {
 
   Future<void> fetchPokemons() async {
     emit(state.copyWith(isLoading: true, clearError: true));
+
+    // TODO: Remove this - Testing SnackBar
+    unawaited(
+      Future.delayed(const Duration(seconds: 4)).then((_) {
+        emit(state.copyWith(error: PokemonListError.cannotFetchPokemons));
+      }),
+    );
+    // END Testing
 
     final result = await _getPokemons.call(paginator: _paginator);
 
@@ -36,5 +46,23 @@ class PokemonListCubit extends Cubit<PokemonListState> {
         ),
       ),
     );
+  }
+
+  /// Selects a pokemon by ID.
+  /// When a pokemon is selected in split-view layout, its Hero in the list
+  /// should be hidden to avoid duplicate Hero tags.
+  void selectPokemon(String id) {
+    emit(state.copyWith(selectedPokemonId: id));
+  }
+
+  /// Clears the selected pokemon.
+  /// Called when navigating back to the list.
+  void clearSelection() {
+    emit(state.copyWith(clearSelectedPokemonId: true));
+  }
+
+  /// Updates the scroll offset for position restoration.
+  void updateScrollOffset(double offset) {
+    emit(state.copyWith(scrollOffset: offset));
   }
 }

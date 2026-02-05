@@ -1,74 +1,51 @@
 part of 'pokemon_detail_cubit.dart';
 
-/// Status for the Pokemon detail state.
-enum PokemonDetailStatus {
-  /// Initial state.
-  initial,
-
-  /// Loading state.
-  loading,
-
-  /// Success state.
-  success,
-
-  /// Error state.
-  error,
-}
-
-/// Errors that can occur in the Pokemon detail state.
 enum PokemonDetailError {
-  /// Pokemon not found.
   notFound,
 
-  /// Cannot fetch the pokemon.
   cannotFetch,
 }
 
-/// {@template pokemon_detail_state}
-/// State for the Pokemon detail cubit.
-/// {@endtemplate}
 @immutable
-class PokemonDetailState {
-  /// {@macro pokemon_detail_state}
-  const PokemonDetailState({
-    this.status = PokemonDetailStatus.initial,
-    this.pokemon,
-    this.error,
-  });
+sealed class PokemonDetailState {
+  const PokemonDetailState();
+}
 
-  /// Current status of the state.
-  final PokemonDetailStatus status;
+@immutable
+final class PokemonDetailLoadingState extends PokemonDetailState {
+  const PokemonDetailLoadingState();
+}
 
-  /// The detailed pokemon data.
-  final PokemonDetailed? pokemon;
+@immutable
+final class PokemonDetailSuccessState extends PokemonDetailState {
+  const PokemonDetailSuccessState(this.pokemon);
 
-  /// Error if any occurred.
-  final PokemonDetailError? error;
-
-  /// Creates a copy of this state with the given fields replaced.
-  PokemonDetailState copyWith({
-    PokemonDetailStatus? status,
-    PokemonDetailed? pokemon,
-    PokemonDetailError? error,
-    bool clearError = false,
-  }) {
-    return PokemonDetailState(
-      status: status ?? this.status,
-      pokemon: pokemon ?? this.pokemon,
-      error: clearError ? null : error ?? this.error,
-    );
-  }
+  final PokemonDetailed pokemon;
 
   @override
   bool operator ==(Object other) {
     if (identical(this, other)) return true;
 
-    return other is PokemonDetailState &&
-        other.status == status &&
-        other.pokemon == pokemon &&
-        other.error == error;
+    return other is PokemonDetailSuccessState && other.pokemon == pokemon;
   }
 
   @override
-  int get hashCode => Object.hash(status, pokemon, error);
+  int get hashCode => pokemon.hashCode;
+}
+
+@immutable
+final class PokemonDetailErrorState extends PokemonDetailState {
+  const PokemonDetailErrorState(this.error);
+
+  final PokemonDetailError error;
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) return true;
+
+    return other is PokemonDetailErrorState && other.error == error;
+  }
+
+  @override
+  int get hashCode => error.hashCode;
 }

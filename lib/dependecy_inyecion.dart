@@ -4,15 +4,21 @@ import 'package:domain/domain.dart';
 import 'package:get_it/get_it.dart';
 import 'package:pokemon_test/app/cubits/cubits.dart';
 import 'package:pokemon_test/interceptors/connectivity_interceptor.dart';
+import 'package:pokemon_test/presentation/pokemon/cubits/cubits.dart';
 import 'package:pokemon_test/router/app_router.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 Future<void> dependencyInjection() async {
   final getIt = GetIt.instance;
 
+  final prefsWithCache = await SharedPreferencesWithCache.create(
+    cacheOptions: const SharedPreferencesWithCacheOptions(),
+  );
+
   getIt
     // External dependencies
     ..registerLazySingleton(ConnectionCubit.new)
+    ..registerLazySingleton(() => PokemonListCubit()..fetchPokemons())
     ..registerSingleton(appRouter)
     ..registerLazySingleton(() {
       final dio = Dio();
@@ -21,12 +27,7 @@ Future<void> dependencyInjection() async {
       );
       return dio;
     })
-    ..registerLazySingletonAsync(() async {
-      final prefsWithCache = await SharedPreferencesWithCache.create(
-        cacheOptions: const SharedPreferencesWithCacheOptions(),
-      );
-      return prefsWithCache;
-    })
+    ..registerLazySingleton(() => prefsWithCache)
     // Data Sources
     ..registerLazySingleton(
       () => DioPokemonDataSource(dio: getIt.get<Dio>()),

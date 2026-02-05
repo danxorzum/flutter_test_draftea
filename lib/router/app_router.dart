@@ -1,53 +1,31 @@
 import 'dart:async';
 
+import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:get_it/get_it.dart';
 import 'package:go_router/go_router.dart';
-import 'package:pokemon_test/presentation/pokemon/cubits/cubits.dart';
-import 'package:pokemon_test/presentation/pokemon/layouts/pokemon_responsive_layout.dart';
-import 'package:pokemon_test/presentation/pokemon/views/views.dart';
+
+import 'package:pokemon_test/presentation/presentation.dart';
+import 'package:pokemon_test/router/app_routes.dart';
+
+import 'package:pokemon_test/widgets/widgets.dart';
+
+part 'pokemon_handelrs.dart';
 
 final appRouter = GoRouter(
-  initialLocation: '/',
+  initialLocation: '/pokemon',
+  onException: (context, state, router) => router.go('/pokemon'),
   routes: [
-    ShellRoute(
-      builder: (context, state, child) {
-        return BlocProvider(
-          create: (context) => PokemonListCubit()..fetchPokemons(),
-          child: child,
-        );
-      },
+    GoRoute(
+      path: '/pokemon',
+      name: AppRoutes.pokemonListRoute,
+      pageBuilder: pokemonListPageBuilder,
+
       routes: [
         GoRoute(
-          path: '/',
-          builder: (context, state) => const PokemonResponsiveLayout(
-            title: 'Pokedex',
-            child: PokemonsListView(),
-          ),
-          routes: [
-            GoRoute(
-              path: 'pokemon/:id',
-              builder: (context, state) {
-                final id = state.pathParameters['id']!;
-                final extra = state.extra as String?;
-
-                return BlocProvider(
-                  create: (context) {
-                    final cubit = PokemonDetailCubit(pokemonId: id);
-                    unawaited(cubit.fetchPokemonDetail());
-                    return cubit;
-                  },
-                  child: PokemonResponsiveLayout(
-                    title: 'Pokemon Detail',
-                    secondaryChild: PokemonDetailedView(
-                      pokemonId: id,
-                      initialImageUrl: extra ?? '',
-                    ),
-                    child: const PokemonsListView(),
-                  ),
-                );
-              },
-            ),
-          ],
+          path: ':id',
+          name: AppRoutes.pokemonDetailRoute,
+          pageBuilder: pokemonDetailPageBuilder,
         ),
       ],
     ),

@@ -1,7 +1,35 @@
 {
     "@@locale": "es",
-    "counterAppBarTitle": "Contador",
-    "@counterAppBarTitle": {
-        "description": "Texto mostrado en la AppBar de la página del contador"
+    "pokemonTestApp": "Pokemon App de Prueba",
+    "@pokemonTestApp": {
+        "description": "Nombre de la aplicación"
+    },
+    "pokemonListAppBarTitle": "Listado de Pokemons",
+    "@pokemonListAppBarTitle": {
+        "description": "Texto mostrado en la AppBar de la página de la lista de Pokemons"
+    },
+    "pokemonDetailAppBarTitle": "Información de Pokemon",
+    "@pokemonDetailAppBarTitle": {
+        "description": "Texto mostrado en la AppBar de la página de la información de un Pokemon"
+    },
+    "pokemonsListEmpty": "No hay pokemons",
+    "@pokemonsListEmpty": {
+        "description": "Texto mostrado cuando la lista de pokemons está vacía"
+    },
+    "pokemonsListErrorCannotFetchPokemons": "Error al obtener los pokemons",
+    "@pokemonsListErrorCannotFetchPokemons": {
+        "description": "Texto mostrado cuando la lista de pokemons falla al obtener los pokemons"
+    },
+    "pokemonDetailErrorCannotFetchPokemonDetail": "Error al obtener el pokemon",
+    "@pokemonDetailErrorCannotFetchPokemonDetail": {
+        "description": "Texto mostrado cuando la página de detalle del pokemon falla al obtener el pokemon"
+    },
+    "pokemonDetailErrorNotFound": "Pokemon no encontrado",
+    "@pokemonDetailErrorNotFound": {
+        "description": "Texto mostrado cuando la página de detalle del pokemon no encuentra el pokemon"
+    },
+    "pokemonDetailRetryButtonLabel": "Reintentar",
+    "@pokemonDetailRetryButtonLabel": {
+        "description": "Texto mostrado en el botón de reintentar"
     }
 }

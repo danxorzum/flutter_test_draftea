@@ -13,28 +13,20 @@ class PokemonDetailCubit extends Cubit<PokemonDetailState> {
   PokemonDetailCubit({required String pokemonId})
     : _getPokemon = GetPokemon(GetIt.I.get<PokemonsRepository>()),
       _pokemonId = pokemonId,
-      super(const PokemonDetailState());
+      super(const PokemonDetailLoadingState());
 
   final GetPokemon _getPokemon;
   final String _pokemonId;
 
   /// Fetches the pokemon details by id.
   Future<void> fetchPokemonDetail() async {
-    emit(state.copyWith(status: PokemonDetailStatus.loading, clearError: true));
-
     final result = await _getPokemon.byId(_pokemonId);
 
     result.fold(
-      onSuccess: (pokemon) => emit(
-        state.copyWith(
-          status: PokemonDetailStatus.success,
-          pokemon: pokemon,
-        ),
-      ),
+      onSuccess: (pokemon) => emit(PokemonDetailSuccessState(pokemon)),
       onError: (failure) => emit(
-        state.copyWith(
-          status: PokemonDetailStatus.error,
-          error: switch (failure) {
+        PokemonDetailErrorState(
+          switch (failure) {
             PokemonNotFound() => PokemonDetailError.notFound,
             CannotGetPokemon() => PokemonDetailError.cannotFetch,
           },

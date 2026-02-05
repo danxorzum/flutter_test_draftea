@@ -1,7 +1,35 @@
 {
     "@@locale": "en",
-    "counterAppBarTitle": "Counter",
-    "@counterAppBarTitle": {
-        "description": "Text shown in the AppBar of the Counter Page"
+    "pokemonTestApp": "Pokemon Test App",
+    "@pokemonTestApp": {
+        "description": "Application name"
+    },
+    "pokemonListAppBarTitle": "Pokemon List",
+    "@pokemonListAppBarTitle": {
+        "description": "Text shown in the AppBar of the Pokemon List Page"
+    },
+    "pokemonDetailAppBarTitle": "Pokemon Information",
+    "@pokemonDetailAppBarTitle": {
+        "description": "Text shown in the AppBar of the Pokemon Detail Page"
+    },
+    "pokemonsListEmpty": "No pokemons found",
+    "@pokemonsListEmpty": {
+        "description": "Text shown when the pokemon list is empty"
+    },
+    "pokemonsListErrorCannotFetchPokemons": "Error fetching pokemons",
+    "@pokemonsListErrorCannotFetchPokemons": {
+        "description": "Text shown when the pokemon list fails to fetch"
+    },
+    "pokemonDetailErrorCannotFetchPokemonDetail": "Error fetching pokemon detail",
+    "@pokemonDetailErrorCannotFetchPokemonDetail": {
+        "description": "Text shown when the pokemon detail fails to fetch"
+    },
+    "pokemonDetailErrorNotFound": "Pokemon not found",
+    "@pokemonDetailErrorNotFound": {
+        "description": "Text shown when the pokemon detail is not found"
+    },
+    "pokemonDetailRetryButtonLabel": "Retry",
+    "@pokemonDetailRetryButtonLabel": {
+        "description": "Text shown on the retry button"
     }
 }

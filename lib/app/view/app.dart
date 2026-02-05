@@ -7,6 +7,8 @@ import 'package:get_it/get_it.dart';
 import 'package:go_router/go_router.dart';
 import 'package:pokemon_test/app/cubits/cubits.dart';
 import 'package:pokemon_test/l10n/l10n.dart';
+import 'package:pokemon_test/presentation/pokemon/cubits/pokemon_list/pokemon_list_cubit.dart';
+import 'package:pokemon_test/theme/app_theme.dart';
 
 final _scaffoldMessengerKey = GlobalKey<ScaffoldMessengerState>();
 
@@ -15,8 +17,14 @@ class App extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return BlocProvider.value(
-      value: GetIt.I<ConnectionCubit>(),
+    return MultiBlocProvider(
+      providers: [
+        BlocProvider.value(value: GetIt.I<ConnectionCubit>()),
+        BlocProvider.value(value: GetIt.I<PokemonListCubit>()),
+        BlocProvider(
+          create: (context) => ThemeCubit(),
+        ),
+      ],
       child: const _MaterialApp(),
     );
   }
@@ -36,18 +44,6 @@ class _MaterialAppState extends State<_MaterialApp> {
   void initState() {
     super.initState();
     final connectionCubit = context.read<ConnectionCubit>();
-
-    Future<void> checkConnectivity() async {
-      try {
-        final result = await Connectivity().checkConnectivity();
-        if (!mounted) return;
-        _updateConnection(result, connectionCubit);
-      } catch (e) {
-        debugPrint('Error checking connectivity: $e');
-      }
-    }
-
-    checkConnectivity();
     subscription = Connectivity().onConnectivityChanged.listen((result) {
       _updateConnection(result, connectionCubit);
     });
@@ -76,36 +72,37 @@ class _MaterialAppState extends State<_MaterialApp> {
 
   @override
   Widget build(BuildContext context) {
+    final themeCubit = context.watch<ThemeCubit>();
+    final themeMode = switch (themeCubit.state) {
+      ThemeLight() => ThemeMode.light,
+      ThemeDark() => ThemeMode.dark,
+    };
     return BlocListener<ConnectionCubit, NetworkConnectionState>(
-      listener: (context, state) {
-        if (state is WithConnection) {
-          print('With connection');
-          _scaffoldMessengerKey.currentState?.clearMaterialBanners();
-        } else if (state is WithoutConnection) {
-          print('Without connection');
-          _scaffoldMessengerKey.currentState?.showMaterialBanner(
-            MaterialBanner(
-              content: const Text('No connection'),
-              actions: [
-                TextButton(onPressed: () {}, child: const Text('Retry')),
-              ],
-            ),
-          );
-        }
-      },
+      listener: _connectionListener,
       child: MaterialApp.router(
-        theme: ThemeData(
-          appBarTheme: AppBarTheme(
-            backgroundColor: Theme.of(context).colorScheme.inversePrimary,
-          ),
-          useMaterial3: true,
-        ),
+        theme: AppTheme.lightTheme,
+        darkTheme: AppTheme.darkTheme,
+        themeMode: themeMode,
         localizationsDelegates: AppLocalizations.localizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
         routerConfig: GetIt.I<GoRouter>(),
-
         scaffoldMessengerKey: _scaffoldMessengerKey,
       ),
     );
+  }
+
+  void _connectionListener(BuildContext context, NetworkConnectionState state) {
+    if (state is WithConnection) {
+      _scaffoldMessengerKey.currentState?.clearMaterialBanners();
+    } else if (state is WithoutConnection) {
+      _scaffoldMessengerKey.currentState?.showMaterialBanner(
+        MaterialBanner(
+          content: const Text('No connection'),
+          actions: [
+            TextButton(onPressed: () {}, child: const Text('Retry')),
+          ],
+        ),
+      );
+    }
   }
 }
