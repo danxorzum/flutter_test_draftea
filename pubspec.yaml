@@ -13,7 +13,7 @@ dependencies:
   connectivity_plus: ^7.0.0
   data:
     path: ./packages/data
-  dio: ^5.9.1
+  dio: ^5.9.2
   domain:
     path: ./packages/domain
   dynamic_color: ^1.8.1
